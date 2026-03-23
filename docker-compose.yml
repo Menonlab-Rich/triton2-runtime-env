@@ -1,0 +1,15 @@
+services:
+  prophesee-lucid-dev:
+    build: .
+    container_name: vision_sdk_dev
+    volumes:
+      - .:/data
+      - /tmp/.X11-unix:/tmp/.X11-unix
+    environment:
+      - DISPLAY=${DISPLAY}
+    # REQUIRED for GigE Vision UDP Discovery and RDMA bypass
+    network_mode: host
+    # REQUIRED for direct RoCEv2/hardware access and Prophesee USB
+    privileged: true
+    stdin_open: true
+    tty: true
